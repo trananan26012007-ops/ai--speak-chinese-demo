@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Luyện Nói Tiếng Trung</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #f7f9fb; padding: 40px; }
+    h1 { color: #b22222; }
+    #output { margin-top: 20px; padding: 20px; border-radius: 10px; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    button { background: #ff4d4d; color: white; border: none; padding: 10px 20px; font-size: 16px; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #e60000; }
+  </style>
+</head>
+<body>
+  <h1>🎙️ AI Luyện Nói Tiếng Trung</h1>
+  <p>Nhấn vào nút dưới để luyện nói tiếng Trung nhé!</p>
+  <button id="speakBtn">🎧 Bắt đầu luyện nói</button>
+  <div id="output">Phần ghi âm và phản hồi sẽ hiển thị ở đây...</div>
+
+  <script>
+    // Kiểm tra trình duyệt có hỗ trợ SpeechRecognition không
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      document.getElementById("output").innerText = "Trình duyệt của bạn không hỗ trợ nhận dạng giọng nói!";
+    } else {
+      const recognition = new SpeechRecognition();
+      recognition.lang = "zh-CN"; // Nhận diện tiếng Trung
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      const speakBtn = document.getElementById("speakBtn");
+      const output = document.getElementById("output");
+
+      speakBtn.onclick = () => {
+        recognition.start();
+        output.innerText = "🎤 Đang nghe... hãy nói tiếng Trung!";
+      };
+
+      recognition.onresult = (event) => {
+        const text = event.results[0][0].transcript;
+        output.innerHTML = `<b>Bạn nói:</b> ${text}`;
+        speakChineseAI(text);
+      };
+
+      function speakChineseAI(sentence) {
+        const synth = window.speechSynthesis;
+        const utter = new SpeechSynthesisUtterance("你说得很好！继续加油！");
+        utter.lang = "zh-CN";
+        synth.speak(utter);
+      }
+    }
+  </script>
+</body>
+</html>
